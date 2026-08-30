@@ -1,0 +1,1671 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Batool Fatima Fazli — Portfolio</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* ==================================================
+           GLOBAL
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f5f0;
+            color: #171717;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin: auto;
+        }
+
+
+        /* ==================================================
+           NAVIGATION
+        ================================================== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            padding: 20px 0;
+
+            z-index: 100;
+
+            transition: 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(247, 245, 240, 0.92);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid #dedbd3;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+
+            letter-spacing: -0.05em;
+        }
+
+        .logo span {
+            color: #d96b45;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -5px;
+
+            width: 0;
+            height: 1px;
+
+            background: #171717;
+
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu {
+            display: none;
+
+            background: none;
+            border: none;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+
+        /* ==================================================
+           HERO
+        ================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 130px 0 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+
+            grid-template-columns: 1.35fr 0.65fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .kicker {
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.16em;
+
+            color: #d96b45;
+
+            font-weight: 700;
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6.5vw, 92px);
+
+            line-height: 0.92;
+
+            letter-spacing: -0.07em;
+
+            font-weight: 600;
+
+            max-width: 900px;
+
+            white-space: nowrap;
+        }
+
+        .hero-copy {
+            font-size: 18px;
+
+            color: #68655e;
+
+            max-width: 560px;
+
+            margin: 32px 0;
+        }
+
+        .buttons {
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 13px 21px;
+
+            border: 1px solid #171717;
+
+            border-radius: 100px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.25s ease;
+        }
+
+        .btn.primary {
+            background: #171717;
+
+            color: #fffdf8;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+
+        /* ==================================================
+           HERO VISUAL
+        ================================================== */
+
+        .hero-card {
+            background: #171717;
+
+            color: white;
+
+            aspect-ratio: 1 / 1;
+
+            max-width: 380px;
+
+            margin-left: auto;
+
+            border-radius: 220px 220px 25px 25px;
+
+            padding: 40px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transform: rotate(3deg);
+        }
+
+        .hero-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            top: 35px;
+
+            right: -40px;
+        }
+
+        .hero-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background: #d96b45;
+
+            top: 80px;
+
+            right: 50px;
+        }
+
+        .hero-card .initials {
+            position: relative;
+
+            z-index: 2;
+
+            font-size: 70px;
+
+            font-weight: 700;
+
+            line-height: 0.9;
+
+            letter-spacing: -0.08em;
+        }
+
+        .hero-card small {
+            position: relative;
+
+            z-index: 2;
+
+            color: #aaa79f;
+
+            margin-top: 15px;
+
+            font-size: 12px;
+        }
+
+
+        /* ==================================================
+           GENERAL SECTIONS
+        ================================================== */
+
+        section {
+            padding: 120px 0;
+        }
+
+        .section-head {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-end;
+
+            gap: 40px;
+
+            margin-bottom: 55px;
+        }
+
+        .section-number {
+            font-size: 12px;
+
+            color: #d96b45;
+
+            font-weight: 700;
+
+            letter-spacing: 0.15em;
+
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: clamp(40px, 6vw, 70px);
+
+            line-height: 0.98;
+
+            letter-spacing: -0.065em;
+
+            font-weight: 600;
+        }
+
+        .section-intro {
+            max-width: 400px;
+
+            color: #68655e;
+
+            font-size: 15px;
+        }
+
+
+        /* ==================================================
+           ABOUT
+        ================================================== */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 80px;
+        }
+
+        .about-text {
+            font-size: 23px;
+
+            line-height: 1.4;
+
+            letter-spacing: -0.025em;
+
+            max-width: 570px;
+        }
+
+        .about-text strong {
+            font-weight: 600;
+        }
+
+        .info-list {
+            border-top: 1px solid #dedbd3;
+        }
+
+        .info {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 18px 0;
+
+            border-bottom: 1px solid #dedbd3;
+
+            font-size: 14px;
+        }
+
+        .info .label {
+            color: #68655e;
+        }
+
+        .info .value {
+            font-weight: 600;
+
+            text-align: right;
+        }
+
+
+        /* ==================================================
+           EXPERIENCE
+        ================================================== */
+
+        .timeline {
+            border-top: 1px solid #dedbd3;
+        }
+
+        .experience-item {
+            display: grid;
+
+            grid-template-columns: 170px 1fr auto;
+
+            gap: 35px;
+
+            padding: 35px 0;
+
+            border-bottom: 1px solid #dedbd3;
+
+            align-items: start;
+        }
+
+        .experience-date {
+            font-size: 13px;
+
+            color: #68655e;
+
+            letter-spacing: 0.04em;
+        }
+
+        .experience-item h3 {
+            font-size: 27px;
+
+            line-height: 1.1;
+
+            letter-spacing: -0.04em;
+
+            font-weight: 600;
+        }
+
+        .experience-item p {
+            color: #68655e;
+
+            max-width: 600px;
+
+            margin-top: 8px;
+
+            font-size: 15px;
+        }
+
+        .experience-tag {
+            border: 1px solid #dedbd3;
+
+            border-radius: 100px;
+
+            padding: 7px 14px;
+
+            font-size: 12px;
+        }
+
+
+        /* ==================================================
+           INTERESTS
+        ================================================== */
+
+        .interest-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .interest {
+            min-height: 260px;
+
+            background: #eeece6;
+
+            padding: 30px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            border-radius: 5px;
+
+            transition: 0.3s ease;
+        }
+
+        .interest:nth-child(2) {
+            background: #e8e1d7;
+        }
+
+        .interest:nth-child(3) {
+            background: #e4e7e1;
+        }
+
+        .interest:nth-child(4) {
+            background: #e9e0e0;
+        }
+
+        .interest:hover {
+            transform: translateY(-6px);
+        }
+
+        .interest-number {
+            font-size: 12px;
+
+            color: #d96b45;
+
+            font-weight: 700;
+
+            letter-spacing: 0.1em;
+        }
+
+        .interest h3 {
+            font-size: 38px;
+
+            line-height: 1;
+
+            letter-spacing: -0.06em;
+
+            font-weight: 600;
+        }
+
+        .interest p {
+            color: #68655e;
+
+            max-width: 420px;
+
+            margin-top: 12px;
+
+            font-size: 14px;
+        }
+
+
+        /* ==================================================
+           SKILLS / TOOLS
+        ================================================== */
+
+        .tools-wrapper {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 80px;
+        }
+
+        .tools-title {
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.14em;
+
+            color: #d96b45;
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+        .tools-list {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        .tool {
+            border: 1px solid #dedbd3;
+
+            padding: 10px 16px;
+
+            border-radius: 100px;
+
+            font-size: 14px;
+        }
+
+        .business-list {
+            border-top: 1px solid #dedbd3;
+        }
+
+        .business-item {
+            padding: 15px 0;
+
+            border-bottom: 1px solid #dedbd3;
+
+            font-size: 16px;
+        }
+
+
+        /* ==================================================
+           CONTACT
+        ================================================== */
+
+        .contact-box {
+            background: #171717;
+
+            color: white;
+
+            border-radius: 8px;
+
+            padding: 80px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: "";
+
+            position: absolute;
+
+            width: 340px;
+            height: 340px;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            border-radius: 50%;
+
+            right: -110px;
+
+            top: -110px;
+        }
+
+        .contact-box h2 {
+            max-width: 750px;
+        }
+
+        .contact-box p {
+            color: #aaa79f;
+
+            max-width: 500px;
+
+            margin: 25px 0 35px;
+        }
+
+        .contact-box .btn {
+            border-color: white;
+
+            color: white;
+        }
+
+        .contact-box .btn.primary {
+            background: white;
+
+            color: #171717;
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        footer {
+            padding: 35px 0;
+
+            border-top: 1px solid #dedbd3;
+
+            color: #68655e;
+
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+
+            justify-content: space-between;
+        }
+
+
+        /* ==================================================
+           ANIMATIONS
+        ================================================== */
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* ==================================================
+           CURSOR
+        ================================================== */
+
+        .cursor {
+            position: fixed;
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #d96b45;
+
+            pointer-events: none;
+
+            z-index: 1000;
+
+            transform: translate(-50%, -50%);
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width: 800px) {
+
+            .container {
+                width: min(100% - 28px, 600px);
+            }
+
+            .nav-links {
+                position: absolute;
+
+                top: 70px;
+
+                right: 14px;
+
+                background: #fffdf8;
+
+                padding: 20px;
+
+                flex-direction: column;
+
+                gap: 18px;
+
+                border: 1px solid #dedbd3;
+
+                border-radius: 8px;
+
+                display: none;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+
+                gap: 55px;
+            }
+
+            .hero h1 {
+                white-space: normal;
+            }
+
+            .hero-card {
+                max-width: 280px;
+
+                margin: auto;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .section-head {
+                display: block;
+            }
+
+            .section-intro {
+                margin-top: 20px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+
+                gap: 45px;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+
+                gap: 10px;
+            }
+
+            .experience-tag {
+                width: max-content;
+            }
+
+            .interest-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-wrapper {
+                grid-template-columns: 1fr;
+
+                gap: 50px;
+            }
+
+            .contact-box {
+                padding: 45px 25px;
+            }
+
+            .footer-inner {
+                display: block;
+            }
+
+            .footer-inner div + div {
+                margin-top: 8px;
+            }
+
+            .cursor {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     CURSOR
+================================================== -->
+
+<div class="cursor" id="cursor"></div>
+
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<nav id="nav">
+
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            B<span>F</span>F.
+        </a>
+
+        <button class="menu" id="menu">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="#about">About</a>
+
+            <a href="#experience">Experience</a>
+
+            <a href="#interests">Interests</a>
+
+            <a href="#skills">Skills</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ==================================================
+     MAIN
+================================================== -->
+
+<main id="home">
+
+
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="reveal">
+
+            <div class="kicker">
+                Final-Year BBA Student
+            </div>
+
+            <h1>
+                Batool Fatima Fazli.
+            </h1>
+
+            <p class="hero-copy">
+
+                Interested in media, marketing,
+                social media and the different
+                sides of business.
+
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    href="#about"
+                    class="btn primary"
+                >
+                    Explore my portfolio ↓
+                </a>
+
+                <a
+                    href="#contact"
+                    class="btn"
+                >
+                    Get in touch
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card reveal">
+
+            <div class="initials">
+                BFF
+            </div>
+
+            <small>
+                BBA · Media · Marketing
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     ABOUT
+================================================== -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-number">
+                    01 — ABOUT
+                </div>
+
+                <h2>
+                    About me.
+                </h2>
+
+            </div>
+
+            <p class="section-intro">
+
+                A little about my academic background
+                and the areas I am currently exploring.
+
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+
+            <p class="about-text reveal">
+
+                I am a
+                <strong>final-year BBA student</strong>
+                interested in media, marketing and
+                supply chain.
+
+                I am particularly interested in
+                <strong>social media and content creation</strong>,
+                while also gaining professional experience
+                in supply chain.
+
+            </p>
+
+
+            <div class="info-list reveal">
+
+
+                <div class="info">
+
+                    <span class="label">
+                        Education
+                    </span>
+
+                    <span class="value">
+                        BBA · Final Year
+                    </span>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span class="label">
+                        Current role
+                    </span>
+
+                    <span class="value">
+                        Supply Chain
+                    </span>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span class="label">
+                        Organization
+                    </span>
+
+                    <span class="value">
+                        Dawn Media Group
+                    </span>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span class="label">
+                        Interests
+                    </span>
+
+                    <span class="value">
+                        Media & Marketing
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     EXPERIENCE
+================================================== -->
+
+<section id="experience">
+
+    <div class="container">
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-number">
+                    02 — EXPERIENCE
+                </div>
+
+                <h2>
+                    Experience.
+                </h2>
+
+            </div>
+
+            <p class="section-intro">
+
+                My experience so far has given me
+                exposure to both media and business operations.
+
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="experience-item reveal">
+
+                <div class="experience-date">
+                    CURRENT
+                </div>
+
+                <div>
+
+                    <h3>
+                        Dawn Media Group
+                    </h3>
+
+                    <p>
+
+                        Currently working in supply chain
+                        and gaining practical experience in
+                        a professional media organization.
+
+                    </p>
+
+                </div>
+
+                <div class="experience-tag">
+                    Supply Chain
+                </div>
+
+            </div>
+
+
+
+            <div class="experience-item reveal">
+
+                <div class="experience-date">
+                    PREVIOUS
+                </div>
+
+                <div>
+
+                    <h3>
+                        Media & Marketing Internships
+                    </h3>
+
+                    <p>
+
+                        Completed internships in media and
+                        marketing, building experience and
+                        developing an interest in digital
+                        and social media.
+
+                    </p>
+
+                </div>
+
+                <div class="experience-tag">
+                    Media / Marketing
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     INTERESTS
+================================================== -->
+
+<section id="interests">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-number">
+                    03 — INTERESTS
+                </div>
+
+                <h2>
+                    Areas I'm<br>
+                    interested in.
+                </h2>
+
+            </div>
+
+            <p class="section-intro">
+
+                A few areas I would like to explore
+                and develop further.
+
+            </p>
+
+        </div>
+
+
+        <div class="interest-grid">
+
+
+            <div class="interest reveal">
+
+                <span class="interest-number">
+                    01
+                </span>
+
+                <div>
+
+                    <h3>
+                        Social Media
+                    </h3>
+
+                    <p>
+                        Interested in social media
+                        strategy and how brands connect
+                        with their audiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="interest reveal">
+
+                <span class="interest-number">
+                    02
+                </span>
+
+                <div>
+
+                    <h3>
+                        Content Creation
+                    </h3>
+
+                    <p>
+                        Interested in creating visual
+                        and social content for digital
+                        platforms.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="interest reveal">
+
+                <span class="interest-number">
+                    03
+                </span>
+
+                <div>
+
+                    <h3>
+                        Digital Marketing
+                    </h3>
+
+                    <p>
+                        Interested in learning more about
+                        digital marketing and online
+                        communication.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="interest reveal">
+
+                <span class="interest-number">
+                    04
+                </span>
+
+                <div>
+
+                    <h3>
+                        Media
+                    </h3>
+
+                    <p>
+                        Interested in the media industry
+                        and the different ways content
+                        reaches audiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     SKILLS & TOOLS
+================================================== -->
+
+<section id="skills">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-number">
+                    04 — SKILLS
+                </div>
+
+                <h2>
+                    Skills &<br>
+                    tools.
+                </h2>
+
+            </div>
+
+            <p class="section-intro">
+
+                Tools and areas I have experience
+                with or am currently developing.
+
+            </p>
+
+        </div>
+
+
+        <div class="tools-wrapper">
+
+
+            <div class="reveal">
+
+                <div class="tools-title">
+                    Tools
+                </div>
+
+                <div class="tools-list">
+
+                    <span class="tool">
+                        Canva
+                    </span>
+
+                    <span class="tool">
+                        Editing Applications
+                    </span>
+
+                    <span class="tool">
+                        Social Media Platforms
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="reveal">
+
+                <div class="tools-title">
+                    Areas
+                </div>
+
+                <div class="business-list">
+
+                    <div class="business-item">
+                        Social Media Marketing
+                    </div>
+
+                    <div class="business-item">
+                        Content Creation
+                    </div>
+
+                    <div class="business-item">
+                        Media & Marketing
+                    </div>
+
+                    <div class="business-item">
+                        Supply Chain
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     CONTACT
+================================================== -->
+
+<section id="contact">
+
+    <div class="container">
+
+
+        <div class="contact-box reveal">
+
+            <div class="section-number">
+                05 — CONTACT
+            </div>
+
+            <h2>
+                Let's connect.
+            </h2>
+
+            <p>
+
+                If you'd like to get in touch,
+                feel free to reach out.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <!--
+                    CHANGE THIS EMAIL
+                    TO YOUR REAL EMAIL
+                -->
+
+                <a
+                    href="mailto:YOUR-EMAIL@example.com"
+                    class="btn primary"
+                >
+                    Email me ↗
+                </a>
+
+                <a
+                    href="#home"
+                    class="btn"
+                >
+                    Back to top ↑
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div>
+            © 2026 Batool Fatima Fazli
+        </div>
+
+        <div>
+            Personal Portfolio · BBA
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+
+    /* ==================================================
+       NAVIGATION BACKGROUND
+    ================================================== */
+
+    const nav = document.getElementById("nav");
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 30) {
+
+            nav.classList.add("scrolled");
+
+        } else {
+
+            nav.classList.remove("scrolled");
+
+        }
+
+    });
+
+
+
+    /* ==================================================
+       MOBILE MENU
+    ================================================== */
+
+    const menu =
+        document.getElementById("menu");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menu.addEventListener("click", function () {
+
+        navLinks.classList.toggle("open");
+
+    });
+
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("open");
+
+            });
+
+        });
+
+
+
+    /* ==================================================
+       SCROLL REVEAL
+    ================================================== */
+
+    const observer =
+        new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    document
+        .querySelectorAll(".reveal")
+        .forEach(function (element) {
+
+            observer.observe(element);
+
+        });
+
+
+
+    /* ==================================================
+       CUSTOM CURSOR
+    ================================================== */
+
+    const cursor =
+        document.getElementById("cursor");
+
+
+    document.addEventListener(
+        "mousemove",
+        function (event) {
+
+            cursor.style.left =
+                event.clientX + "px";
+
+            cursor.style.top =
+                event.clientY + "px";
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
+```
